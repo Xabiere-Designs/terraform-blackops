@@ -1,0 +1,72 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-html
+  namespace: candidate-challenge
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Platform Engineering Challenge</title>
+        <style>
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                max-width: 800px;
+                margin: 50px auto;
+                padding: 20px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+            }
+            .container {
+                background: rgba(255, 255, 255, 0.1);
+                padding: 40px;
+                border-radius: 10px;
+                backdrop-filter: blur(10px);
+            }
+            h1 {
+                margin-top: 0;
+            }
+            .info {
+                background: rgba(255, 255, 255, 0.2);
+                padding: 15px;
+                border-radius: 5px;
+                margin: 20px 0;
+            }
+            .status {
+                color: #4ade80;
+                font-weight: bold;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>🚀 Platform Engineering Challenge</h1>
+            <p class="status">✓ Application is running successfully in Kubernetes!</p>
+
+            <div class="info">
+                <h3>Pod Information</h3>
+                <p><strong>Hostname:</strong> <span id="hostname">Loading...</span></p>
+                <p><strong>Timestamp:</strong> <span id="timestamp"></span></p>
+            </div>
+
+            <div class="info">
+                <h3>Challenge Status</h3>
+                <p>If you can see this page, your Kubernetes deployment is working correctly.</p>
+                <ul>
+                    <li>Docker image built ✓</li>
+                    <li>Deployed to Kubernetes ✓</li>
+                    <li>Service exposed ✓</li>
+                    <li>Application accessible ✓</li>
+                </ul>
+            </div>
+        </div>
+
+        <script>
+            document.getElementById('hostname').textContent = window.location.hostname;
+            document.getElementById('timestamp').textContent = new Date().toLocaleString();
+        </script>
+    </body>
+    </html>

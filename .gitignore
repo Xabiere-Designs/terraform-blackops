@@ -1,0 +1,28 @@
+#  Local .terraform directories
+**/.terraform/*
+
+# .tfvars files
+*.tfvars
+
+# vim swp files
+*.swp
+.byebug_history
+
+# DS Store Mac
+.DS_Store
+
+# PEM files
+**/*.pem
+
+# tf backup files
+**/terraform.tfstate.**.backup
+
+# kubeconfigs
+**/kubeconfig_*
+
+# Terraform state
+terraform.tfstate
+*.tfstate.backup
+
+# AI
+.claude
